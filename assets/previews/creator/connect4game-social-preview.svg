@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Connect4Game social preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="52%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.22)"/>
+  <text x="88" y="188" fill="#ffffff" font-size="38" font-family="Orbitron, Arial, sans-serif" letter-spacing="2">CREATOR PICK</text>
+  <text x="88" y="296" fill="#ffffff" font-size="84" font-weight="700" font-family="Orbitron, Arial, sans-serif">Connect4Game.com</text>
+  <text x="88" y="382" fill="#fee2e2" font-size="36" font-family="Chakra Petch, Arial, sans-serif">Connect 4 online, free in your browser.</text>
+  <text x="88" y="520" fill="#fecdd3" font-size="30" font-family="Chakra Petch, Arial, sans-serif">Your game • prioritized in Galaxy Mini Games</text>
+  <text x="1040" y="172" text-anchor="end" fill="#ffffff" font-size="120">🔴</text>
+</svg>

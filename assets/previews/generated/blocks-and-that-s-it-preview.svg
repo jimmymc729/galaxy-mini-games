@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Blocks and that s it preview card">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(46 78% 38%)" />
+      <stop offset="55%" stop-color="hsl(94 85% 52%)" />
+      <stop offset="100%" stop-color="hsl(176 82% 60%)" />
+    </linearGradient>
+    <radialGradient id="halo" cx="80%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.38)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <rect width="1200" height="630" fill="url(#halo)" />
+
+  <g opacity="0.18" fill="none" stroke="white" stroke-width="2">
+    <circle cx="188" cy="92" r="64" />
+    <circle cx="1082" cy="538" r="84" />
+    <path d="M60 520 C260 410, 430 620, 710 470" />
+  </g>
+
+  <rect x="40" y="42" rx="22" ry="22" width="1120" height="546" fill="rgba(4,7,18,0.35)" stroke="rgba(255,255,255,0.28)" />
+
+  <text x="56" y="112" fill="white" font-size="24" font-family="'Chakra Petch', 'Trebuchet MS', sans-serif" letter-spacing="2.8">GALAXY MINI GAMES</text>
+  <text x="56" y="240" fill="white" font-size="64" font-weight="700" font-family="'Orbitron', 'Trebuchet MS', sans-serif"><tspan x="56" dy="0">Blocks and that s it</tspan></text>
+  <text x="56" y="534" fill="white" font-size="28" font-family="'Chakra Petch', 'Trebuchet MS', sans-serif" opacity="0.9">Arcade • Preview Placeholder</text>
+</svg>
