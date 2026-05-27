@@ -72,6 +72,17 @@
     fullscreenButton.dataset.bound = '1';
   }
 
+  function trackGamePlay(game) {
+    if (!game || !window.GMGAnalytics || typeof window.GMGAnalytics.track !== 'function') {
+      return;
+    }
+
+    window.GMGAnalytics.track('play_game', {
+      game_slug: game.slug || '',
+      game_title: game.title || ''
+    });
+  }
+
   async function renderPlayPage() {
     const statusEl = document.querySelector('[data-play-status]');
     const playerShell = document.querySelector('[data-play-shell]');
@@ -133,6 +144,7 @@
     }
 
     bindFullscreen(playerShell, fullscreenButton);
+    trackGamePlay(selectedGame);
 
     playerShell.hidden = false;
 

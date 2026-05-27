@@ -1,6 +1,6 @@
 (function () {
   // Galaxy Mini Games GA4 property.
-  const MEASUREMENT_ID = 'G-ZCHTLPM0KL';
+  const MEASUREMENT_ID = 'G-3RJDQ22MJ8';
 
   function canTrack() {
     if (!MEASUREMENT_ID) {
@@ -23,16 +23,23 @@
     window.dataLayer.push(arguments);
   };
 
-  const loader = document.createElement('script');
-  loader.async = true;
-  loader.src =
-    'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
-  document.head.appendChild(loader);
+  if (!window.__GMG_GA_LOADER_ADDED) {
+    const loader = document.createElement('script');
+    loader.async = true;
+    loader.src =
+      'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(MEASUREMENT_ID);
+    loader.dataset.gmgGaLoader = '1';
+    document.head.appendChild(loader);
+    window.__GMG_GA_LOADER_ADDED = true;
+  }
 
-  window.gtag('js', new Date());
-  window.gtag('config', MEASUREMENT_ID, {
-    anonymize_ip: true
-  });
+  if (!window.__GMG_GA_CONFIGURED) {
+    window.gtag('js', new Date());
+    window.gtag('config', MEASUREMENT_ID, {
+      anonymize_ip: true
+    });
+    window.__GMG_GA_CONFIGURED = true;
+  }
 
   window.GMGAnalytics = {
     track: function (eventName, eventParams) {

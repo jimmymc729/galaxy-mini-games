@@ -69,6 +69,71 @@
       playUrl: 'play.html?slug=alien-invasion',
       gameFile: 'alien-invasion/index.html',
       previewImage: 'assets/previews/alien-invasion-preview.png'
+    },
+    {
+      slug: 'math-cannon',
+      title: 'Pirate Math Cannon',
+      tagline: 'Solve equations and launch the correct answer.',
+      description:
+        'A fast SteamLab arithmetic game where quick mental math powers each cannon shot.',
+      genre: 'Math Arcade',
+      players: 'Single Player',
+      status: 'Playable',
+      releaseWindow: 'SteamLab',
+      playUrl: 'play.html?slug=math-cannon',
+      gameFile: 'https://steamlab.games/math-cannon'
+    },
+    {
+      slug: 'greater-gator',
+      title: 'Greater Gator',
+      tagline: 'Compare values and snap the greater number.',
+      description:
+        'A classroom-friendly SteamLab game focused on greater-than and less-than comparisons.',
+      genre: 'Math Learning',
+      players: 'Single Player',
+      status: 'Playable',
+      releaseWindow: 'SteamLab',
+      playUrl: 'play.html?slug=greater-gator',
+      gameFile: 'https://steamlab.games/greater-gator'
+    },
+    {
+      slug: 'balloon-pop-quantities',
+      title: 'Balloon Pop Quantities',
+      tagline: 'Pop the matching quantity before it floats away.',
+      description:
+        'Practice counting and quantity recognition in a colorful SteamLab balloon-popping challenge.',
+      genre: 'Math Learning',
+      players: 'Single Player',
+      status: 'Playable',
+      releaseWindow: 'SteamLab',
+      playUrl: 'play.html?slug=balloon-pop-quantities',
+      gameFile: 'https://steamlab.games/balloon-pop-quantities'
+    },
+    {
+      slug: 'fraction-frog',
+      title: 'Fraction Frog',
+      tagline: 'Leap to the right fraction and build your streak.',
+      description:
+        'Guide a frog through fraction choices in a quick-reaction SteamLab learning game.',
+      genre: 'Math Learning',
+      players: 'Single Player',
+      status: 'Playable',
+      releaseWindow: 'SteamLab',
+      playUrl: 'play.html?slug=fraction-frog',
+      gameFile: 'https://steamlab.games/fraction-frog'
+    },
+    {
+      slug: 'pixel-print-classroom',
+      title: 'Pixel Print Classroom',
+      tagline: 'Design printable pixel art on a classroom grid.',
+      description:
+        'A SteamLab creative tool for building pixel art with classroom-ready controls and exports.',
+      genre: 'Creative',
+      players: 'Single Player',
+      status: 'Playable',
+      releaseWindow: 'SteamLab',
+      playUrl: 'play.html?slug=pixel-print-classroom',
+      gameFile: 'https://steamlab.games/pixel-print-classroom'
     }
   ];
 

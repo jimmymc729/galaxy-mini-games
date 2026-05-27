@@ -55,7 +55,7 @@
       '</div>' +
       '<div class="game-card__actions">' +
       playAction +
-      '<a class="text-link" href="games.html">Back to all games</a>' +
+      '<a class="text-link" href="index.html">Back to all games</a>' +
       '</div>' +
       '</div>'
     );

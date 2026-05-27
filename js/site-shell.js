@@ -1,5 +1,5 @@
 (function () {
-  const GA_MEASUREMENT_ID = 'G-ZCHTLPM0KL';
+  const GA_MEASUREMENT_ID = 'G-3RJDQ22MJ8';
 
   const navItems = [
     { id: 'games', label: 'Games', href: 'index.html' },
