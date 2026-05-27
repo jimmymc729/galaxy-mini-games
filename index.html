@@ -56,15 +56,209 @@
     .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
     /* Header */
-    .site-header { padding: 32px 0 16px; text-align: center; }
-    .logo-icon { font-size: 48px; filter: drop-shadow(0 0 20px rgba(123,92,255,0.5)); animation: float 4s ease-in-out infinite; }
-    @keyframes float { 0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)} }
+    .site-header { padding: 34px 0 16px; text-align: center; }
+    .hero-brand {
+      position: relative;
+      padding: 30px 0 22px;
+      margin-bottom: 6px;
+      isolation: isolate;
+    }
+    .hero-brand::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 58px;
+      width: min(78vw, 760px);
+      height: min(20vw, 180px);
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at center, rgba(6, 8, 20, 0.62) 0%, rgba(6, 8, 20, 0.44) 48%, rgba(6, 8, 20, 0) 100%);
+      filter: blur(3px);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .logo-icon {
+      width: min(66vw, 620px); height: min(26vw, 230px);
+      position: absolute;
+      left: 50%;
+      top: -8px;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 0 24px rgba(123,92,255,0.62)) drop-shadow(0 0 60px rgba(0,229,255,0.38));
+      opacity: 0.78;
+      animation: galaxyFloat 7.2s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .logo-icon::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 360px;
+      height: 140px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at center, rgba(118,172,255,0.28) 0%, rgba(123,92,255,0.14) 45%, transparent 82%);
+      filter: blur(9px);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .galaxy-nebula {
+      position: absolute; inset: 6px 4px;
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(210,255,255,0.64) 0%, rgba(134,218,255,0.46) 19%, rgba(103,147,255,0.24) 39%, rgba(123,92,255,0.16) 58%, transparent 84%),
+        radial-gradient(ellipse at 29% 49%, rgba(88,240,255,0.24) 0%, transparent 62%),
+        radial-gradient(ellipse at 71% 51%, rgba(255,100,196,0.21) 0%, transparent 62%);
+      filter: blur(2.8px) saturate(1.12);
+      z-index: 1;
+    }
+    .dust-arm {
+      position: absolute; left: 50%; top: 50%;
+      width: 286px; height: 64px;
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+      background:
+        radial-gradient(ellipse at center, rgba(151,232,255,0.34) 0%, rgba(102,164,255,0.2) 46%, transparent 74%);
+      filter: blur(1.8px);
+      opacity: 0.9;
+      z-index: 2;
+      animation: dustRotate 22s linear infinite;
+    }
+    .dust-arm.arm2 {
+      width: 264px; height: 58px;
+      background:
+        radial-gradient(ellipse at center, rgba(196,154,255,0.26) 0%, rgba(121,130,255,0.16) 44%, transparent 74%);
+      animation-duration: 28s;
+      animation-direction: reverse;
+    }
+    .spark-field {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 15% 48%, rgba(215,250,255,0.55) 0 2px, transparent 3px),
+        radial-gradient(circle at 22% 53%, rgba(166,255,255,0.48) 0 1.7px, transparent 3px),
+        radial-gradient(circle at 31% 43%, rgba(197,230,255,0.46) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 43% 56%, rgba(213,248,255,0.56) 0 2.2px, transparent 3px),
+        radial-gradient(circle at 57% 44%, rgba(225,255,255,0.62) 0 2.4px, transparent 3px),
+        radial-gradient(circle at 69% 57%, rgba(185,234,255,0.45) 0 1.7px, transparent 3px),
+        radial-gradient(circle at 79% 50%, rgba(176,255,255,0.44) 0 1.8px, transparent 3px),
+        radial-gradient(circle at 86% 47%, rgba(217,248,255,0.52) 0 2px, transparent 3px);
+      filter: blur(0.1px);
+      opacity: 0.82;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .galaxy-core-halo {
+      position: absolute; left: 50%; top: 50%;
+      width: 166px; height: 70px; border-radius: 999px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(220,255,255,0.7) 0%, rgba(137,221,255,0.36) 38%, rgba(114,103,255,0.18) 62%, transparent 90%);
+      filter: blur(3px);
+      animation: haloPulse 2.6s ease-in-out infinite;
+      z-index: 4;
+    }
+    .galaxy-core {
+      position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 30% 30%, #ffffff 0%, #d4ffff 22%, #89cbff 54%, #7860ff 100%);
+      box-shadow: 0 0 18px rgba(255,255,255,0.92), 0 0 34px rgba(142,222,255,0.9), 0 0 56px rgba(123,92,255,0.74);
+      animation: corePulse 2.05s ease-in-out infinite;
+      z-index: 8;
+    }
+    .orbit-star {
+      position: absolute; left: 50%; top: 50%;
+      width: var(--ow, 180px); height: var(--oh, 64px);
+      transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+      animation: orbitStar var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+      animation-direction: var(--dir, normal);
+      z-index: 6;
+    }
+    .orbit-star .particle {
+      position: absolute; left: 0; top: 50%;
+      transform: translate(-50%, -50%);
+      width: var(--size, 6px); height: var(--size, 6px); border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff 0%, #d5ffff 40%, #8bc7ff 100%);
+      box-shadow: 0 0 12px rgba(192,255,255,0.92), 0 0 21px rgba(123,92,255,0.68);
+      animation: starTwinkle var(--twinkle, 2s) ease-in-out infinite;
+      animation-delay: var(--tdelay, 0s);
+    }
+    .orbit-star.os1 { --ow: 286px; --oh: 104px; --dur: 14.4s; --delay: -0.8s; --tilt: 4deg; --size: 5.8px; --twinkle: 1.9s; --tdelay: 0.1s; }
+    .orbit-star.os2 { --ow: 270px; --oh: 96px; --dur: 12.8s; --delay: -2.7s; --tilt: -5deg; --size: 5.1px; --twinkle: 2.4s; --tdelay: 0.4s; --dir: reverse; }
+    .orbit-star.os3 { --ow: 254px; --oh: 90px; --dur: 11.6s; --delay: -3.9s; --tilt: 8deg; --size: 5.5px; --twinkle: 2.0s; --tdelay: 0.8s; }
+    .orbit-star.os4 { --ow: 238px; --oh: 84px; --dur: 10.9s; --delay: -2.0s; --tilt: -11deg; --size: 4.9px; --twinkle: 2.6s; --tdelay: 1.2s; --dir: reverse; }
+    .orbit-star.os5 { --ow: 222px; --oh: 78px; --dur: 10.1s; --delay: -1.1s; --tilt: 14deg; --size: 4.8px; --twinkle: 2.2s; --tdelay: 1.6s; }
+    .orbit-star.os6 { --ow: 208px; --oh: 72px; --dur: 9.3s; --delay: -4.5s; --tilt: -15deg; --size: 4.2px; --twinkle: 1.7s; --tdelay: 1.9s; --dir: reverse; }
+    .orbit-star.os7 { --ow: 196px; --oh: 68px; --dur: 8.7s; --delay: -5.8s; --tilt: 2deg; --size: 4.5px; --twinkle: 2.5s; --tdelay: 2.3s; }
+    .orbit-star.os8 { --ow: 184px; --oh: 64px; --dur: 8.1s; --delay: -4.9s; --tilt: -7deg; --size: 4.1px; --twinkle: 1.8s; --tdelay: 2.7s; --dir: reverse; }
+    .orbit-star.os9 { --ow: 172px; --oh: 60px; --dur: 7.6s; --delay: -6.2s; --tilt: 10deg; --size: 4.3px; --twinkle: 2.1s; --tdelay: 3.1s; }
+    .orbit-star.os10 { --ow: 160px; --oh: 56px; --dur: 7.1s; --delay: -3.3s; --tilt: -12deg; --size: 3.9px; --twinkle: 1.6s; --tdelay: 3.4s; --dir: reverse; }
+    .orbit-star.os11 { --ow: 150px; --oh: 52px; --dur: 6.7s; --delay: -1.9s; --tilt: 16deg; --size: 3.6px; --twinkle: 1.5s; --tdelay: 3.8s; }
+    .orbit-star.os12 { --ow: 140px; --oh: 48px; --dur: 6.1s; --delay: -0.9s; --tilt: -18deg; --size: 3.4px; --twinkle: 1.4s; --tdelay: 4.1s; --dir: reverse; }
+    .orbit-star.os13 { --ow: 130px; --oh: 44px; --dur: 5.9s; --delay: -2.9s; --tilt: 20deg; --size: 3.3px; --twinkle: 1.3s; --tdelay: 4.4s; }
+    .orbit-star.os14 { --ow: 122px; --oh: 40px; --dur: 5.5s; --delay: -4.0s; --tilt: -21deg; --size: 3.1px; --twinkle: 1.7s; --tdelay: 4.8s; --dir: reverse; }
+    .orbit-star.os15 { --ow: 114px; --oh: 38px; --dur: 5.2s; --delay: -2.1s; --tilt: 24deg; --size: 2.9px; --twinkle: 1.5s; --tdelay: 5.1s; }
+    .orbit-star.os16 { --ow: 106px; --oh: 34px; --dur: 4.9s; --delay: -3.5s; --tilt: -26deg; --size: 2.8px; --twinkle: 1.4s; --tdelay: 5.3s; --dir: reverse; }
+    .orbit-star.os17 { --ow: 282px; --oh: 98px; --dur: 13.7s; --delay: -5.6s; --tilt: 0deg; --size: 4.6px; --twinkle: 2.7s; --tdelay: 0.7s; }
+    .orbit-star.os18 { --ow: 246px; --oh: 86px; --dur: 11.2s; --delay: -7.1s; --tilt: -9deg; --size: 4.2px; --twinkle: 2.3s; --tdelay: 1.5s; --dir: reverse; }
+    .orbit-star.os19 { --ow: 210px; --oh: 74px; --dur: 9.8s; --delay: -6.4s; --tilt: 11deg; --size: 3.8px; --twinkle: 1.9s; --tdelay: 2.6s; }
+    .orbit-star.os20 { --ow: 176px; --oh: 62px; --dur: 8.4s; --delay: -5.0s; --tilt: -13deg; --size: 3.5px; --twinkle: 1.8s; --tdelay: 3.2s; --dir: reverse; }
+    .cluster {
+      position: absolute; left: 50%; top: 50%;
+      width: 116px; height: 46px;
+      transform: translate(-50%, -50%);
+      z-index: 7;
+    }
+    .cluster-star {
+      position: absolute; border-radius: 50%;
+      background: #e7fbff;
+      box-shadow: 0 0 10px rgba(184,255,255,0.92), 0 0 19px rgba(123,92,255,0.66);
+      animation: starTwinkle 1.5s ease-in-out infinite;
+    }
+    .cluster-star.c1 { width: 7px; height: 7px; left: 12px; top: 20px; animation-delay: 0s; }
+    .cluster-star.c2 { width: 6px; height: 6px; left: 28px; top: 11px; animation-delay: 0.28s; }
+    .cluster-star.c3 { width: 7px; height: 7px; left: 42px; top: 23px; animation-delay: 0.56s; }
+    .cluster-star.c4 { width: 5px; height: 5px; left: 55px; top: 13px; animation-delay: 0.84s; }
+    .cluster-star.c5 { width: 8px; height: 8px; left: 66px; top: 21px; animation-delay: 1.12s; }
+    .cluster-star.c6 { width: 5px; height: 5px; left: 78px; top: 11px; animation-delay: 1.4s; }
+    .cluster-star.c7 { width: 7px; height: 7px; left: 91px; top: 20px; animation-delay: 1.68s; }
+    .cluster-star.c8 { width: 5px; height: 5px; left: 101px; top: 14px; animation-delay: 1.96s; }
+    .cluster-star.c9 { width: 6px; height: 6px; left: 52px; top: 30px; animation-delay: 2.24s; }
+    @keyframes galaxyFloat {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+    @keyframes dustRotate {
+      from { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+      to { transform: translate(-50%, -50%) rotate(360deg) scale(1.03); }
+    }
+    @keyframes haloPulse { 0%,100% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.98);} 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08);} }
+    @keyframes corePulse { 0%,100% { transform: translate(-50%, -50%) scale(1);} 50% { transform: translate(-50%, -50%) scale(1.18);} }
+    @keyframes orbitStar {
+      from { transform: translate(-50%, -50%) rotate(var(--tilt, 0deg)); }
+      to { transform: translate(-50%, -50%) rotate(calc(var(--tilt, 0deg) + 360deg)); }
+    }
+    @keyframes starTwinkle { 0%,100% { opacity: 0.5; transform: scale(0.85);} 50% { opacity: 1; transform: scale(1.25);} }
     .logo-text {
       font-family: var(--font-display); font-size: clamp(1.6rem,4vw,2.4rem); font-weight: 800; letter-spacing: 2px;
       background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 18px rgba(0,0,0,0.75), 0 0 18px rgba(97,140,255,0.22);
+      -webkit-text-stroke: 0.35px rgba(8,10,24,0.55);
     }
-    .tagline { font-size: 0.95rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 1px; }
+    .tagline {
+      font-size: 0.95rem;
+      color: rgba(232,230,240,0.88);
+      margin-top: 4px;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
 
     /* Controls */
     .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin: 28px 0 8px; }
@@ -110,6 +304,8 @@
       border: 1px solid var(--border-subtle); background: var(--bg-card);
       backdrop-filter: blur(12px); text-decoration: none; color: var(--text-primary);
       transition: all 0.3s ease; position: relative; overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: 360px;
     }
     .game-card:hover {
       border-color: var(--accent-1); transform: translateY(-4px);
@@ -121,11 +317,20 @@
       width: 100%; aspect-ratio: 1; position: relative; overflow: hidden;
       border-radius: var(--radius) var(--radius) 0 0;
     }
+    .card-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(5,9,22,0.03) 0%, rgba(5,9,22,0.16) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
 
     /* Real image */
     .card-thumb img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       border-radius: var(--radius) var(--radius) 0 0; transition: transform 0.3s;
+      filter: saturate(1.06) contrast(1.03);
     }
     .game-card:hover .card-thumb img { transform: scale(1.05); }
 
@@ -222,8 +427,20 @@
     }
     .scroll-top.visible { opacity: 1; pointer-events: auto; }
     .scroll-top:hover { background: var(--bg-card-hover); box-shadow: var(--glow-cyan); }
+    body.hero-out::before { animation-play-state: paused; }
+    body.hero-out .logo-icon,
+    body.hero-out .logo-icon * { animation-play-state: paused !important; }
 
     @media (max-width: 640px) {
+      .hero-brand { padding: 24px 0 18px; }
+      .hero-brand::before { top: 45px; width: min(94vw, 420px); height: 110px; }
+      .logo-icon { width: min(88vw, 360px); height: min(34vw, 132px); top: 2px; }
+      .logo-icon::before { width: 246px; height: 102px; }
+      .orbit-star { width: calc(var(--ow, 180px) * 0.72); height: calc(var(--oh, 64px) * 0.72); }
+      .orbit-star .particle { width: calc(var(--size, 6px) * 0.82); height: calc(var(--size, 6px) * 0.82); }
+      .dust-arm { width: 208px; height: 48px; }
+      .dust-arm.arm2 { width: 192px; height: 42px; }
+      .cluster { width: 88px; height: 36px; }
       .games-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
       .card-placeholder .ph-emoji { font-size: 3rem; }
       .controls { padding: 0 8px; }
@@ -235,9 +452,49 @@
 
 <header class="site-header">
   <div class="container">
-    <div class="logo-icon">&#127756;</div>
+    <div class="hero-brand">
+    <div class="logo-icon" aria-hidden="true">
+      <span class="galaxy-nebula"></span>
+      <span class="dust-arm arm1"></span>
+      <span class="dust-arm arm2"></span>
+      <span class="spark-field"></span>
+      <span class="galaxy-core-halo"></span>
+      <span class="galaxy-core"></span>
+      <span class="orbit-star os1"><span class="particle"></span></span>
+      <span class="orbit-star os2"><span class="particle"></span></span>
+      <span class="orbit-star os3"><span class="particle"></span></span>
+      <span class="orbit-star os4"><span class="particle"></span></span>
+      <span class="orbit-star os5"><span class="particle"></span></span>
+      <span class="orbit-star os6"><span class="particle"></span></span>
+      <span class="orbit-star os7"><span class="particle"></span></span>
+      <span class="orbit-star os8"><span class="particle"></span></span>
+      <span class="orbit-star os9"><span class="particle"></span></span>
+      <span class="orbit-star os10"><span class="particle"></span></span>
+      <span class="orbit-star os11"><span class="particle"></span></span>
+      <span class="orbit-star os12"><span class="particle"></span></span>
+      <span class="orbit-star os13"><span class="particle"></span></span>
+      <span class="orbit-star os14"><span class="particle"></span></span>
+      <span class="orbit-star os15"><span class="particle"></span></span>
+      <span class="orbit-star os16"><span class="particle"></span></span>
+      <span class="orbit-star os17"><span class="particle"></span></span>
+      <span class="orbit-star os18"><span class="particle"></span></span>
+      <span class="orbit-star os19"><span class="particle"></span></span>
+      <span class="orbit-star os20"><span class="particle"></span></span>
+      <span class="cluster">
+        <span class="cluster-star c1"></span>
+        <span class="cluster-star c2"></span>
+        <span class="cluster-star c3"></span>
+        <span class="cluster-star c4"></span>
+        <span class="cluster-star c5"></span>
+        <span class="cluster-star c6"></span>
+        <span class="cluster-star c7"></span>
+        <span class="cluster-star c8"></span>
+        <span class="cluster-star c9"></span>
+      </span>
+    </div>
     <div class="logo-text">GALAXY MINI GAMES</div>
     <p class="tagline">Your portal to 500 free browser games. Click. Play. No downloads.</p>
+    </div>
     <div class="controls">
       <div class="search-box">
         <span class="search-icon">&#128269;</span>
@@ -281,11 +538,11 @@ var GAMES = [
   {n:"Space Runner",d:"Lane-shift, jump, and fire your way through a fast arcade run while your ship health and speed pressure climb.",u:"play.html?slug=infinite-runner",c:"action",e:"⚡",i:"assets/previews/space-runner-preview.png"},
   {n:"Microcosm",d:"Absorb glucose, amino acids, and ATP while dodging predatory protozoa and viscous gel zones in a stylized microscope world.",u:"play.html?slug=microcosm",c:"action",e:"⚡",i:"assets/previews/microcosm-preview.png"},
   {n:"Sea Monkey Simulator",d:"Balance food, oxygen, and tank upgrades while your sea monkey colony expands through calm management loops.",u:"play.html?slug=sea-monkey-simulator",c:"action",e:"⚡",i:"assets/previews/sea-monkey-simulator-preview.png"},
-  {n:"Pirate Math Cannon",d:"A fast SteamLab arithmetic game where quick mental math powers each cannon shot.",u:"https://steamlab.games/math-cannon",c:"puzzle",e:"🧠",i:"assets/previews/generated/math-cannon-preview.svg"},
-  {n:"Greater Gator",d:"A classroom-friendly SteamLab game focused on greater-than and less-than comparisons.",u:"https://steamlab.games/greater-gator",c:"puzzle",e:"🧠",i:"assets/previews/generated/greater-gator-preview.svg"},
-  {n:"Balloon Pop Quantities",d:"Practice counting and quantity recognition in a colorful SteamLab balloon-popping challenge.",u:"https://steamlab.games/balloon-pop-quantities",c:"puzzle",e:"🧠",i:"assets/previews/generated/balloon-pop-quantities-preview.svg"},
-  {n:"Fraction Frog",d:"Guide a frog through fraction choices in a quick-reaction SteamLab learning game.",u:"https://steamlab.games/fraction-frog",c:"puzzle",e:"🧠",i:"assets/previews/generated/fraction-frog-preview.svg"},
-  {n:"Pixel Print Classroom",d:"A SteamLab creative tool for building pixel art with classroom-ready controls and exports.",u:"https://steamlab.games/pixel-print-classroom",c:"action",e:"⚡",i:"assets/previews/generated/pixel-print-classroom-preview.svg"},
+  {n:"Pirate Math Cannon",d:"A fast SteamLab arithmetic game where quick mental math powers each cannon shot.",u:"https://steamlab.games/math-cannon",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://steamlab.games/math-cannon"},
+  {n:"Greater Gator",d:"A classroom-friendly SteamLab game focused on greater-than and less-than comparisons.",u:"https://steamlab.games/greater-gator",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://steamlab.games/greater-gator"},
+  {n:"Balloon Pop Quantities",d:"Practice counting and quantity recognition in a colorful SteamLab balloon-popping challenge.",u:"https://steamlab.games/balloon-pop-quantities",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://steamlab.games/balloon-pop-quantities"},
+  {n:"Fraction Frog",d:"Guide a frog through fraction choices in a quick-reaction SteamLab learning game.",u:"https://steamlab.games/fraction-frog",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://steamlab.games/fraction-frog"},
+  {n:"Pixel Print Classroom",d:"A SteamLab creative tool for building pixel art with classroom-ready controls and exports.",u:"https://steamlab.games/pixel-print-classroom",c:"action",e:"⚡",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://steamlab.games/pixel-print-classroom"},
   {n:"2048",d:"Slide & merge number tiles to reach 2048",u:"https://play2048.co/",c:"classic",e:"🎮",i:"https://play2048.co/ogImage.jpg"},
   {n:"Wordle",d:"Guess the 5-letter word in 6 tries",u:"https://www.nytimes.com/games/wordle",c:"puzzle",e:"🧠",i:"https://www.nytimes.com/games-assets/v2/assets/wordle/wordle_og_1200x630.png"},
   {n:"Snake",d:"The original snake game — grow as long as you can",u:"https://playsnake.org/",c:"classic",e:"🎮",i:"https://playsnake.org/assets/images/icon-400.png"},
@@ -300,14 +557,14 @@ var GAMES = [
   {n:"Surviv.io",d:"2D battle royale — last one standing wins",u:"https://surviv.io/",c:"io",e:"🌐",i:"https://surviv.io/img/title.png"},
   {n:"Diep.io",d:"Upgrade your tank and dominate the arena",u:"https://diep.io/",c:"io",e:"🌐",i:"https://imgs.crazygames.com/diepio.png?metadata=none&quality=40&width=400&height=400&fit=crop"},
   {n:"Skribbl.io",d:"Draw & guess with friends online",u:"https://skribbl.io/",c:"io",e:"🌐",i:"https://imgs.crazygames.com/skribblio.png?metadata=none&quality=40&width=400&height=400&fit=crop"},
-  {n:"Bonk.io",d:"Physics-based multiplayer brawler",u:"https://bonk.io/",c:"io",e:"🌐",i:"assets/previews/generated/bonk-io-preview.svg"},
+  {n:"Bonk.io",d:"Physics-based multiplayer brawler",u:"https://bonk.io/",c:"io",e:"🌐",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://bonk.io/"},
   {n:"Zombs Royale",d:"Cartoon battle royale for 100 players",u:"https://zombsroyale.io/",c:"io",e:"🌐",i:"https://imgs.crazygames.com/zombsroyaleio.png?metadata=none&quality=40&width=400&height=400&fit=crop"},
   {n:"Smash Karts",d:"Mario Kart-style arena combat in browser",u:"https://www.crazygames.com/game/smash-karts",c:"io",e:"🌐",i:"https://imgs.crazygames.com/smash-karts_1x1/20260210123937/smash-karts_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Narrow One",d:"Archery capture-the-flag with teams",u:"https://www.crazygames.com/game/narrow-one",c:"io",e:"🌐",i:"assets/previews/generated/narrow-one-preview.svg"},
-  {n:"Bloxd.io",d:"Minecraft-style multiplayer in your browser",u:"https://www.crazygames.com/game/bloxd-io",c:"io",e:"🌐",i:"assets/previews/generated/bloxd-io-preview.svg"},
-  {n:"LOL Beans",d:"Fall Guys-style obstacle course races",u:"https://www.crazygames.com/game/lol-beans",c:"io",e:"🌐",i:"assets/previews/generated/lol-beans-preview.svg"},
-  {n:"Territorial.io",d:"Conquer land on a real world map",u:"https://territorial.io/",c:"io",e:"🌐",i:"assets/previews/generated/territorial-io-preview.svg"},
-  {n:"Shell Shockers",d:"FPS where everyone is an egg",u:"https://shellshock.io/",c:"io",e:"🌐",i:"assets/previews/generated/shell-shockers-preview.svg"},
+  {n:"Narrow One",d:"Archery capture-the-flag with teams",u:"https://www.crazygames.com/game/narrow-one",c:"io",e:"🌐",i:"https://imgs.crazygames.com/auto-covers/narrow-one_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
+  {n:"Bloxd.io",d:"Minecraft-style multiplayer in your browser",u:"https://www.crazygames.com/game/bloxd-io",c:"io",e:"🌐",i:"https://imgs.crazygames.com/auto-covers/bloxd-io_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
+  {n:"LOL Beans",d:"Fall Guys-style obstacle course races",u:"https://www.crazygames.com/game/lol-beans",c:"io",e:"🌐",i:"https://imgs.crazygames.com/auto-covers/lol-beans_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
+  {n:"Territorial.io",d:"Conquer land on a real world map",u:"https://territorial.io/",c:"io",e:"🌐",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://territorial.io/"},
+  {n:"Shell Shockers",d:"FPS where everyone is an egg",u:"https://shellshock.io/",c:"io",e:"🌐",i:"https://shellshock.io/1000"},
   {n:"Lichess",d:"Free open-source chess — play anyone, anytime",u:"https://lichess.org/",c:"puzzle",e:"🧠",i:"https://lichess1.org/assets/logo/lichess-social.png"},
   {n:"Chess.com",d:"The world's biggest chess platform",u:"https://www.chess.com/play",c:"puzzle",e:"🧠",i:"https://www.chess.com/bundles/web/images/social/share-play-og.897c84eb.png"},
   {n:"Mind Games",d:"Math, memory, and logic brain trainers",u:"https://www.mindgames.com/",c:"puzzle",e:"🧠",i:"https://www.mindgames.com/pics/logo-fb-en.png"},
@@ -315,30 +572,30 @@ var GAMES = [
   {n:"Mahjong",d:"Match tiles in this relaxing classic",u:"https://mahjong.com/",c:"puzzle",e:"🧠",i:"https://www.mahjong.com/pics/logo-fb-en.png"},
   {n:"Temple Run 2",d:"Sprint through ancient temples, dodge traps",u:"https://poki.com/en/g/temple-run-2",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/b5c8b617f65be7cc4d56dd3657590ae7/temple-run-2-logo.png"},
   {n:"Stickman Hook",d:"Swing through levels with perfect timing",u:"https://poki.com/en/g/stickman-hook",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/99e090d154caf30f3625df7e456d5984/stickman-hook-logo.png"},
-  {n:"Bullet Force",d:"Multiplayer FPS with custom loadouts",u:"https://www.crazygames.com/game/bullet-force",c:"action",e:"⚡",i:"assets/previews/generated/bullet-force-preview.svg"},
+  {n:"Bullet Force",d:"Multiplayer FPS with custom loadouts",u:"https://www.crazygames.com/game/bullet-force",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/bullet-force_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Blumgi Rocket",d:"Blast your way to the goal with rockets",u:"https://poki.com/en/g/blumgi-rocket",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/672fb98802b00740e3c885cb2b31fc51/blumgi-rocket-logo.png"},
   {n:"Moto X3M",d:"Insane motorbike stunts and obstacle courses",u:"https://www.crazygames.com/game/moto-x3m",c:"action",e:"⚡",i:"https://imgs.crazygames.com/moto-x3m_1x1/20231122033955/moto-x3m_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Venge.io",d:"Team-based hero shooter in browser",u:"https://www.crazygames.com/game/venge-io",c:"io",e:"🌐",i:"assets/previews/generated/venge-io-preview.svg"},
+  {n:"Venge.io",d:"Team-based hero shooter in browser",u:"https://www.crazygames.com/game/venge-io",c:"io",e:"🌐",i:"https://imgs.crazygames.com/auto-covers/venge-io_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Like a King",d:"Strategy combat — build armies, conquer lands",u:"https://poki.com/en/g/like-a-king",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/f0cd739414e134d667d7025aafaedb35/like-a-king-logo.png"},
   {n:"Paper.io 2",d:"Claim territory — but don't get cut off",u:"https://www.crazygames.com/game/paper-io-2",c:"io",e:"🌐",i:"https://imgs.crazygames.com/paper-io-2_1x1/20250214024144/paper-io-2_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Basketball Stars",d:"1v1 basketball with trick shots",u:"https://www.crazygames.com/game/basketball-stars",c:"action",e:"⚡",i:"assets/previews/generated/basketball-stars-preview.svg"},
+  {n:"Basketball Stars",d:"1v1 basketball with trick shots",u:"https://www.crazygames.com/game/basketball-stars",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/basketball-stars_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Rooftop Snipers",d:"Wobbly 2-player duels on rooftops",u:"https://poki.com/en/g/rooftop-snipers",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/c127771edb0e821e4109b7058ae3f094/rooftop-snipers-logo.png"},
-  {n:"Retro Bowl",d:"Retro-style football with team management",u:"https://www.crazygames.com/game/retro-bowl",c:"action",e:"⚡",i:"assets/previews/generated/retro-bowl-preview.svg"},
+  {n:"Retro Bowl",d:"Retro-style football with team management",u:"https://www.crazygames.com/game/retro-bowl",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/retro-bowl_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Tunnel Rush",d:"Dodge obstacles in a neon speed tunnel",u:"https://poki.com/en/g/tunnel-rush",c:"action",e:"⚡",i:"https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=400,height=400,fit=cover,f=auto/2094926076b7aa8264cace220ce5decc/tunnel-rush-logo.png"},
-  {n:"Tetris",d:"Stack falling blocks and clear lines",u:"https://tetris.com/play-tetris",c:"classic",e:"🎮",i:"assets/previews/generated/tetris-preview.svg"},
-  {n:"NYT Crossword",d:"The classic daily crossword puzzle",u:"https://www.nytimes.com/crosswords",c:"puzzle",e:"🧠",i:"assets/previews/generated/nyt-crossword-preview.svg"},
-  {n:"Minesweeper",d:"Clear the grid without hitting a mine",u:"https://minesweeper.online/",c:"classic",e:"🎮",i:"assets/previews/generated/minesweeper-preview.svg"},
-  {n:"NYT Connections",d:"Group 16 words into 4 secret categories",u:"https://www.nytimes.com/games/connections",c:"classic",e:"🎮",i:"assets/previews/generated/nyt-connections-preview.svg"},
-  {n:"NYT Strands",d:"Find themed words hidden in a letter grid",u:"https://www.nytimes.com/games/strands",c:"classic",e:"🎮",i:"assets/previews/generated/nyt-strands-preview.svg"},
-  {n:"Sudoku",d:"Number logic puzzles at every difficulty",u:"https://sudoku.com/",c:"puzzle",e:"🧠",i:"assets/previews/generated/sudoku-preview.svg"},
-  {n:"NYT Spelling Bee",d:"Make words using 7 letters",u:"https://www.nytimes.com/puzzles/spelling-bee",c:"puzzle",e:"🧠",i:"assets/previews/generated/nyt-spelling-bee-preview.svg"},
-  {n:"JigZone",d:"Thousands of online jigsaw puzzles",u:"https://www.jigzone.com/",c:"puzzle",e:"🧠",i:"assets/previews/generated/jigzone-preview.svg"},
-  {n:"Set Daily Puzzle",d:"Find matching sets of cards daily",u:"https://www.setgame.com/set/puzzle",c:"puzzle",e:"🧠",i:"assets/previews/generated/set-daily-puzzle-preview.svg"},
-  {n:"Simon Tatham Puzzles",d:"40+ logic puzzles, endlessly generated",u:"https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",c:"puzzle",e:"🧠",i:"assets/previews/generated/simon-tatham-puzzles-preview.svg"},
-  {n:"NYT Sudoku",d:"Daily sudoku in easy, medium, hard",u:"https://www.nytimes.com/puzzles/sudoku",c:"puzzle",e:"🧠",i:"assets/previews/generated/nyt-sudoku-preview.svg"},
-  {n:"Puzzler",d:"Crosswords, wordsearch, kriss kross & more",u:"https://www.puzzler.com/online-puzzles",c:"puzzle",e:"🧠",i:"assets/previews/generated/puzzler-preview.svg"},
-  {n:"Math is Fun",d:"Logic, number, and strategy games",u:"https://www.mathsisfun.com/games/",c:"puzzle",e:"🧠",i:"assets/previews/generated/math-is-fun-preview.svg"},
-  {n:"Checkers",d:"Classic checkers vs AI or friends",u:"https://www.checkers.org/",c:"puzzle",e:"🧠",i:"assets/previews/generated/checkers-preview.svg"},
+  {n:"Tetris",d:"Stack falling blocks and clear lines",u:"https://tetris.com/play-tetris",c:"classic",e:"🎮",i:"https://www.datocms-assets.com/145957/1744284280-tetris-mobile.png?auto=format&fit=max&w=1200"},
+  {n:"NYT Crossword",d:"The classic daily crossword puzzle",u:"https://www.nytimes.com/crosswords",c:"puzzle",e:"🧠",i:"https://mwcm.nyt.com/dam/mkt_assets/img/games/hub.png"},
+  {n:"Minesweeper",d:"Clear the grid without hitting a mine",u:"https://minesweeper.online/",c:"classic",e:"🎮",i:"https://minesweeper.online/img/og_image.png"},
+  {n:"NYT Connections",d:"Group 16 words into 4 secret categories",u:"https://www.nytimes.com/games/connections",c:"classic",e:"🎮",i:"https://www.nytimes.com/games-assets/v2/assets/connections/NYT-Connections-og-image.png"},
+  {n:"NYT Strands",d:"Find themed words hidden in a letter grid",u:"https://www.nytimes.com/games/strands",c:"classic",e:"🎮",i:"https://www.nytimes.com/games-assets/v2/assets/strands/NYT-Strands-og-image.png"},
+  {n:"Sudoku",d:"Number logic puzzles at every difficulty",u:"https://sudoku.com/",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://sudoku.com/"},
+  {n:"NYT Spelling Bee",d:"Make words using 7 letters",u:"https://www.nytimes.com/puzzles/spelling-bee",c:"puzzle",e:"🧠",i:"https://mwcm.nyt.com/dam/mkt_assets/img/games/spelling-bee.png"},
+  {n:"JigZone",d:"Thousands of online jigsaw puzzles",u:"https://www.jigzone.com/",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://www.jigzone.com/"},
+  {n:"Set Daily Puzzle",d:"Find matching sets of cards daily",u:"https://www.setgame.com/set/puzzle",c:"puzzle",e:"🧠",i:"https://upload.wikimedia.org/wikipedia/commons/5/5f/Set-game-cards.png"},
+  {n:"Simon Tatham Puzzles",d:"40+ logic puzzles, endlessly generated",u:"https://www.chiark.greenend.org.uk/~sgtatham/puzzles/",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://www.chiark.greenend.org.uk/~sgtatham/puzzles/"},
+  {n:"NYT Sudoku",d:"Daily sudoku in easy, medium, hard",u:"https://www.nytimes.com/puzzles/sudoku",c:"puzzle",e:"🧠",i:"https://mwcm.nyt.com/dam/mkt_assets/img/games/sudoku.png"},
+  {n:"Puzzler",d:"Crosswords, wordsearch, kriss kross & more",u:"https://www.puzzler.com/online-puzzles",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://www.puzzler.com/online-puzzles"},
+  {n:"Math is Fun",d:"Logic, number, and strategy games",u:"https://www.mathsisfun.com/games/",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://www.mathsisfun.com/games/"},
+  {n:"Checkers",d:"Classic checkers vs AI or friends",u:"https://www.checkers.org/",c:"puzzle",e:"🧠",i:"https://image.thum.io/get/width/900/crop/900/noanimate/https://www.checkers.org/"},
   {n:"Ragdoll Archers",d:"Play Ragdoll Archers instantly in your browser.",u:"https://www.crazygames.com/game/ragdoll-archers",c:"action",e:"⚡",i:"https://imgs.crazygames.com/ragdoll-archers_1x1/20250926080758/ragdoll-archers_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Mahjongg Solitaire",d:"Play Mahjongg Solitaire instantly in your browser.",u:"https://www.crazygames.com/game/mahjongg-solitaire",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/games/mahjongg-solitaire/cover_1x1-1707829451340.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Veck io",d:"Play Veck io instantly in your browser.",u:"https://www.crazygames.com/game/veck-io",c:"io",e:"🌐",i:"https://imgs.crazygames.com/veck-io_1x1/20251204101358/veck-io_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
@@ -582,31 +839,31 @@ var GAMES = [
   {n:"Upgrade the Supercar 3D",d:"Play Upgrade the Supercar 3D instantly in your browser.",u:"https://www.crazygames.com/game/upgrade-the-supercar-3d",c:"action",e:"⚡",i:"https://imgs.crazygames.com/upgrade-the-supercar-3d_1x1/20251016093227/upgrade-the-supercar-3d_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Elevator Room Escape",d:"Play Elevator Room Escape instantly in your browser.",u:"https://www.crazygames.com/game/elevator-room-escape",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/elevator-room-escape_1x1?format=auto&quality=100&metadata=none&width=1200"},
   {n:"3D Flight Simulator",d:"Play 3D Flight Simulator instantly in your browser.",u:"https://www.crazygames.com/game/3d-flight-simulator",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/3d-flight-simulator_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Cat Planet Idle",d:"Play Cat Planet Idle instantly in your browser.",u:"https://www.crazygames.com/game/cat-collection",c:"action",e:"⚡",i:"assets/previews/generated/cat-planet-idle-preview.svg"},
+  {n:"Cat Planet Idle",d:"Play Cat Planet Idle instantly in your browser.",u:"https://www.crazygames.com/game/cat-collection",c:"action",e:"⚡",i:"https://imgs.crazygames.com/cat-collection_16x9/20260430071215/cat-collection_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Pottery Master",d:"Play Pottery Master instantly in your browser.",u:"https://www.crazygames.com/game/pottery-master",c:"action",e:"⚡",i:"https://imgs.crazygames.com/pottery-master_1x1/20250515024519/pottery-master_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Papa s Bakeria",d:"Play Papa s Bakeria instantly in your browser.",u:"https://www.crazygames.com/game/papas-bakeria",c:"action",e:"⚡",i:"https://imgs.crazygames.com/games/papas-bakeria/cover-1676900441281.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Capybara Clicker",d:"Play Capybara Clicker instantly in your browser.",u:"https://www.crazygames.com/game/capybara-clicker",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/capybara-clicker_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Pixel Warfare",d:"Play Pixel Warfare instantly in your browser.",u:"https://www.crazygames.com/game/pixel-warfare",c:"action",e:"⚡",i:"https://imgs.crazygames.com/pixel-warfare_1x1/20250506070148/pixel-warfare_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Mk48 io",d:"Play Mk48 io instantly in your browser.",u:"https://www.crazygames.com/game/mk48-io",c:"io",e:"🌐",i:"assets/previews/generated/mk48-io-preview.svg"},
-  {n:"Defender Idle 2",d:"Play Defender Idle 2 instantly in your browser.",u:"https://www.crazygames.com/game/defender-idle-2",c:"action",e:"⚡",i:"assets/previews/generated/defender-idle-2-preview.svg"},
-  {n:"Horde Killer",d:"Play Horde Killer instantly in your browser.",u:"https://www.crazygames.com/game/horde-killer-you-vs-100",c:"action",e:"⚡",i:"assets/previews/generated/horde-killer-preview.svg"},
-  {n:"Celtic Mahjong Solitaire",d:"Play Celtic Mahjong Solitaire instantly in your browser.",u:"https://www.crazygames.com/game/celtic-mahjong-solitaire",c:"puzzle",e:"🧠",i:"assets/previews/generated/celtic-mahjong-solitaire-preview.svg"},
+  {n:"Mk48 io",d:"Play Mk48 io instantly in your browser.",u:"https://www.crazygames.com/game/mk48-io",c:"io",e:"🌐",i:"https://imgs.crazygames.com/mk48-io_16x9/20260219025419/mk48-io_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Defender Idle 2",d:"Play Defender Idle 2 instantly in your browser.",u:"https://www.crazygames.com/game/defender-idle-2",c:"action",e:"⚡",i:"https://imgs.crazygames.com/defender-idle-2_16x9/20250521045712/defender-idle-2_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Horde Killer",d:"Play Horde Killer instantly in your browser.",u:"https://www.crazygames.com/game/horde-killer-you-vs-100",c:"action",e:"⚡",i:"https://imgs.crazygames.com/horde-killer-you-vs-100/20220415084727/horde-killer-you-vs-100-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Celtic Mahjong Solitaire",d:"Play Celtic Mahjong Solitaire instantly in your browser.",u:"https://www.crazygames.com/game/celtic-mahjong-solitaire",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/games/celtic-mahjong-solitaire/cover-1629802548165.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"AFK Dungeon Idle Action RPG",d:"Play AFK Dungeon Idle Action RPG instantly in your browser.",u:"https://www.crazygames.com/game/afk-dungeon-zaq",c:"action",e:"⚡",i:"https://imgs.crazygames.com/afk-dungeon-zaq_1x1/20250529053725/afk-dungeon-zaq_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Candy Packing Store",d:"Play Candy Packing Store instantly in your browser.",u:"https://www.crazygames.com/game/candy-packing-store-yat",c:"action",e:"⚡",i:"assets/previews/generated/candy-packing-store-preview.svg"},
-  {n:"Pirates of the Caribbean ToW",d:"Play Pirates of the Caribbean ToW instantly in your browser.",u:"https://www.crazygames.com/game/pirates-of-the-caribbean-tow",c:"action",e:"⚡",i:"assets/previews/generated/pirates-of-the-caribbean-tow-preview.svg"},
+  {n:"Candy Packing Store",d:"Play Candy Packing Store instantly in your browser.",u:"https://www.crazygames.com/game/candy-packing-store-yat",c:"action",e:"⚡",i:"https://imgs.crazygames.com/candy-packing-store-yat_16x9/20260417045257/candy-packing-store-yat_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Pirates of the Caribbean ToW",d:"Play Pirates of the Caribbean ToW instantly in your browser.",u:"https://www.crazygames.com/game/pirates-of-the-caribbean-tow",c:"action",e:"⚡",i:"https://imgs.crazygames.com/pirates-of-the-caribbean-tow_16x9/20250318105654/pirates-of-the-caribbean-tow_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Mr Dude Online Multiverse Challenge",d:"Play Mr Dude Online Multiverse Challenge instantly in your browser.",u:"https://www.crazygames.com/game/mr-dude-online-multiverse-challenge",c:"action",e:"⚡",i:"https://imgs.crazygames.com/mr-dude-online-multiverse-challenge_1x1/20260310094813/mr-dude-online-multiverse-challenge_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Farm Drones",d:"Play Farm Drones instantly in your browser.",u:"https://www.crazygames.com/game/farm-drones",c:"action",e:"⚡",i:"https://imgs.crazygames.com/farm-drones_1x1/20260514102830/farm-drones_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Merge World",d:"Play Merge World instantly in your browser.",u:"https://www.crazygames.com/game/merge-world",c:"action",e:"⚡",i:"assets/previews/generated/merge-world-preview.svg"},
+  {n:"Merge World",d:"Play Merge World instantly in your browser.",u:"https://www.crazygames.com/game/merge-world",c:"action",e:"⚡",i:"https://imgs.crazygames.com/merge-world_16x9/20241213070716/merge-world_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Master Chess",d:"Play Master Chess instantly in your browser.",u:"https://www.crazygames.com/game/master-chess",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/master-chess_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Zoo Boom",d:"Play Zoo Boom instantly in your browser.",u:"https://www.crazygames.com/game/zoo-boom",c:"action",e:"⚡",i:"assets/previews/generated/zoo-boom-preview.svg"},
-  {n:"Evolve Game",d:"Play Evolve Game instantly in your browser.",u:"https://www.crazygames.com/game/evolve",c:"action",e:"⚡",i:"assets/previews/generated/evolve-game-preview.svg"},
+  {n:"Zoo Boom",d:"Play Zoo Boom instantly in your browser.",u:"https://www.crazygames.com/game/zoo-boom",c:"action",e:"⚡",i:"https://imgs.crazygames.com/zoo-boom_16x9/20231113142043/zoo-boom_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Evolve Game",d:"Play Evolve Game instantly in your browser.",u:"https://www.crazygames.com/game/evolve",c:"action",e:"⚡",i:"https://imgs.crazygames.com/games/evolve/cover-1605626847018.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Mahjong Gardens",d:"Play Mahjong Gardens instantly in your browser.",u:"https://www.crazygames.com/game/mahjong-gardens",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/auto-covers2/mahjong-gardens_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"House of Hazards",d:"Play House of Hazards instantly in your browser.",u:"https://www.crazygames.com/game/house-of-hazards",c:"action",e:"⚡",i:"https://imgs.crazygames.com/house-of-hazards_1x1/20250108101728/house-of-hazards_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Smarty Bubbles",d:"Play Smarty Bubbles instantly in your browser.",u:"https://www.crazygames.com/game/smarty-bubbles",c:"action",e:"⚡",i:"https://imgs.crazygames.com/games/smarty-bubbles/cover_1x1-1707829740977.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Tap 3D Wood Block Away",d:"Play Tap 3D Wood Block Away instantly in your browser.",u:"https://www.crazygames.com/game/tap-3d-wood-block-away",c:"action",e:"⚡",i:"https://imgs.crazygames.com/tap-3d-wood-block-away_1x1/20250409080353/tap-3d-wood-block-away_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Planet Clicker 2",d:"Play Planet Clicker 2 instantly in your browser.",u:"https://www.crazygames.com/game/planet-clicker-2",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/planet-clicker-2_1x1?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Bank Heist",d:"Play Bank Heist instantly in your browser.",u:"https://www.crazygames.com/game/bank-heist",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bank-heist_1x1/20251020045834/bank-heist_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Mahjong Puzzle Tile Match",d:"Play Mahjong Puzzle Tile Match instantly in your browser.",u:"https://www.crazygames.com/game/mahjong-puzzle-tile-match",c:"puzzle",e:"🧠",i:"assets/previews/generated/mahjong-puzzle-tile-match-preview.svg"},
+  {n:"Mahjong Puzzle Tile Match",d:"Play Mahjong Puzzle Tile Match instantly in your browser.",u:"https://www.crazygames.com/game/mahjong-puzzle-tile-match",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/mahjong-puzzle-tile-match_16x9/20251203132009/mahjong-puzzle-tile-match_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Assault Bots",d:"Play Assault Bots instantly in your browser.",u:"https://www.crazygames.com/game/bot-machines",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bot-machines_1x1/20260203220739/bot-machines_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Zombie Protocol",d:"Play Zombie Protocol instantly in your browser.",u:"https://www.crazygames.com/game/zombie-protocol",c:"action",e:"⚡",i:"https://imgs.crazygames.com/zombie-protocol_1x1/20260518104136/zombie-protocol_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Merge Tools Merge and Dig",d:"Play Merge Tools Merge and Dig instantly in your browser.",u:"https://www.crazygames.com/game/merge-tools---merge-ang-dig",c:"action",e:"⚡",i:"https://imgs.crazygames.com/merge-tools---merge-ang-dig_1x1/20260326101053/merge-tools---merge-ang-dig_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
@@ -614,9 +871,9 @@ var GAMES = [
   {n:"Age of Heroes",d:"Play Age of Heroes instantly in your browser.",u:"https://www.crazygames.com/game/age-of-heroes",c:"action",e:"⚡",i:"https://imgs.crazygames.com/age-of-heroes_1x1/20260421024102/age-of-heroes_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Motherload",d:"Play Motherload instantly in your browser.",u:"https://www.crazygames.com/game/motherload",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/motherload_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Bulletstorm Survivors",d:"Play Bulletstorm Survivors instantly in your browser.",u:"https://www.crazygames.com/game/bulletstorm-zer",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bulletstorm-zer_1x1/20250721051719/bulletstorm-zer_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Merge Miner",d:"Play Merge Miner instantly in your browser.",u:"https://www.crazygames.com/game/merge-miner",c:"action",e:"⚡",i:"assets/previews/generated/merge-miner-preview.svg"},
+  {n:"Merge Miner",d:"Play Merge Miner instantly in your browser.",u:"https://www.crazygames.com/game/merge-miner",c:"action",e:"⚡",i:"https://imgs.crazygames.com/merge-miner_16x9/20260317104155/merge-miner_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Wood Blocks Jam",d:"Play Wood Blocks Jam instantly in your browser.",u:"https://www.crazygames.com/game/wood-blocks-jam",c:"action",e:"⚡",i:"https://imgs.crazygames.com/wood-blocks-jam_1x1/20250901072254/wood-blocks-jam_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Blast Stack",d:"Play Blast Stack instantly in your browser.",u:"https://www.crazygames.com/game/blast-stack",c:"action",e:"⚡",i:"assets/previews/generated/blast-stack-preview.svg"},
+  {n:"Blast Stack",d:"Play Blast Stack instantly in your browser.",u:"https://www.crazygames.com/game/blast-stack",c:"action",e:"⚡",i:"https://imgs.crazygames.com/blast-stack_16x9/20260406041302/blast-stack_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Tap Away Story",d:"Play Tap Away Story instantly in your browser.",u:"https://www.crazygames.com/game/tile-away-story",c:"action",e:"⚡",i:"https://imgs.crazygames.com/tile-away-story_1x1/20260508091900/tile-away-story_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Just One More Roll",d:"Play Just One More Roll instantly in your browser.",u:"https://www.crazygames.com/game/just-one-more-roll",c:"action",e:"⚡",i:"https://imgs.crazygames.com/just-one-more-roll_1x1/20260127035916/just-one-more-roll_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Rolling Balls Sea Race",d:"Play Rolling Balls Sea Race instantly in your browser.",u:"https://www.crazygames.com/game/roling-balls-sea-race",c:"action",e:"⚡",i:"https://imgs.crazygames.com/roling-balls-sea-race_1x1/20241029074139/roling-balls-sea-race_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
@@ -720,60 +977,60 @@ var GAMES = [
   {n:"Papa s Scooperia",d:"Play Papa s Scooperia instantly in your browser.",u:"https://www.crazygames.com/game/papa-s-scooperia",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/papa-s-scooperia_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Escape From Prison Multiplayer",d:"Play Escape From Prison Multiplayer instantly in your browser.",u:"https://www.crazygames.com/game/escape-from-prison-multiplayer",c:"io",e:"🌐",i:"https://imgs.crazygames.com/escape-from-prison-multiplayer_1x1/20250120074825/escape-from-prison-multiplayer_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Archery World Tour",d:"Play Archery World Tour instantly in your browser.",u:"https://www.crazygames.com/game/archery-world-tour",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/archery-world-tour_1x1?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"BFF Makeover Spa & Dress Up",d:"Play BFF Makeover Spa & Dress Up instantly in your browser.",u:"https://www.crazygames.com/game/bff-makeover---spa-dress-up",c:"action",e:"⚡",i:"assets/previews/generated/bff-makeover-spa-dress-up-preview.svg"},
+  {n:"BFF Makeover Spa & Dress Up",d:"Play BFF Makeover Spa & Dress Up instantly in your browser.",u:"https://www.crazygames.com/game/bff-makeover---spa-dress-up",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bff-makeover---spa-dress-up_16x9/20260305114138/bff-makeover---spa-dress-up_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Chess Multiplayer",d:"Play Chess Multiplayer instantly in your browser.",u:"https://www.crazygames.com/game/chess-online-multiplayer-game",c:"io",e:"🌐",i:"https://imgs.crazygames.com/chess-online-multiplayer-game_1x1/20241008073624/chess-online-multiplayer-game_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Basketball Superstars",d:"Play Basketball Superstars instantly in your browser.",u:"https://www.crazygames.com/game/basketball-superstars",c:"action",e:"⚡",i:"https://imgs.crazygames.com/basketball-superstars_1x1/20250117063641/basketball-superstars_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Offroad Island",d:"Play Offroad Island instantly in your browser.",u:"https://www.crazygames.com/game/offroad-island",c:"action",e:"⚡",i:"https://imgs.crazygames.com/offroad-island_1x1/20240304095256/offroad-island_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Blocks and that s it",d:"Play Blocks and that s it instantly in your browser.",u:"https://www.crazygames.com/game/block-tour-kfz",c:"action",e:"⚡",i:"assets/previews/generated/blocks-and-that-s-it-preview.svg"},
+  {n:"Blocks and that s it",d:"Play Blocks and that s it instantly in your browser.",u:"https://www.crazygames.com/game/block-tour-kfz",c:"action",e:"⚡",i:"https://imgs.crazygames.com/block-tour-kfz_16x9/20260414012918/block-tour-kfz_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Papa s Hot Doggeria",d:"Play Papa s Hot Doggeria instantly in your browser.",u:"https://www.crazygames.com/game/papas-hotdoggeria",c:"action",e:"⚡",i:"https://imgs.crazygames.com/games/papas-hotdoggeria/cover-1676907963250.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
-  {n:"Bubble Pop Fairyland",d:"Play Bubble Pop Fairyland instantly in your browser.",u:"https://www.crazygames.com/game/bubble-pop-fairyland-xtl",c:"action",e:"⚡",i:"assets/previews/generated/bubble-pop-fairyland-preview.svg"},
+  {n:"Bubble Pop Fairyland",d:"Play Bubble Pop Fairyland instantly in your browser.",u:"https://www.crazygames.com/game/bubble-pop-fairyland-xtl",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bubble-pop-fairyland-xtl_16x9/20260327025452/bubble-pop-fairyland-xtl_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Ludo Club Fun Dice Game",d:"Play Ludo Club Fun Dice Game instantly in your browser.",u:"https://www.crazygames.com/game/ludo-club---fun-dice-game",c:"action",e:"⚡",i:"https://imgs.crazygames.com/ludo-club---fun-dice-game_1x1/20240117055243/ludo-club---fun-dice-game_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Bills Must Be Paid",d:"Play Bills Must Be Paid instantly in your browser.",u:"https://www.crazygames.com/game/bills-must-be-paid",c:"action",e:"⚡",i:"assets/previews/generated/bills-must-be-paid-preview.svg"},
-  {n:"Ball Roll",d:"Play Ball Roll instantly in your browser.",u:"https://www.crazygames.com/game/ball-roll-bbr",c:"action",e:"⚡",i:"assets/previews/generated/ball-roll-preview.svg"},
-  {n:"Time Shooter 3 SWAT",d:"Play Time Shooter 3 SWAT instantly in your browser.",u:"https://www.crazygames.com/game/time-shooter-3-swat",c:"action",e:"⚡",i:"assets/previews/generated/time-shooter-3-swat-preview.svg"},
+  {n:"Bills Must Be Paid",d:"Play Bills Must Be Paid instantly in your browser.",u:"https://www.crazygames.com/game/bills-must-be-paid",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bills-must-be-paid_16x9/20260507092440/bills-must-be-paid_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Ball Roll",d:"Play Ball Roll instantly in your browser.",u:"https://www.crazygames.com/game/ball-roll-bbr",c:"action",e:"⚡",i:"https://imgs.crazygames.com/ball-roll-bbr_16x9/20260409062921/ball-roll-bbr_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Time Shooter 3 SWAT",d:"Play Time Shooter 3 SWAT instantly in your browser.",u:"https://www.crazygames.com/game/time-shooter-3-swat",c:"action",e:"⚡",i:"https://imgs.crazygames.com/time-shooter-3-swat_16x9/20241113103402/time-shooter-3-swat_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Run and Jump for Brainrot",d:"Play Run and Jump for Brainrot instantly in your browser.",u:"https://www.crazygames.com/game/run-and-jump-for-brainrot",c:"action",e:"⚡",i:"https://imgs.crazygames.com/run-and-jump-for-brainrot_1x1/20260330104142/run-and-jump-for-brainrot_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Day D Tower Rush",d:"Play Day D Tower Rush instantly in your browser.",u:"https://www.crazygames.com/game/day-d-tower-rush",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/day-d-tower-rush_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Idle Breakout",d:"Play Idle Breakout instantly in your browser.",u:"https://www.crazygames.com/game/idle-breakout",c:"action",e:"⚡",i:"https://imgs.crazygames.com/games/idle-breakout/thumb-1553071737898.png?metadata=none&quality=100&width=1200&height=630&fit=crop"},
-  {n:"Rotcalypse Idle Incremental",d:"Play Rotcalypse Idle Incremental instantly in your browser.",u:"https://www.crazygames.com/game/rotcalypse-idle-incremental",c:"action",e:"⚡",i:"assets/previews/generated/rotcalypse-idle-incremental-preview.svg"},
+  {n:"Rotcalypse Idle Incremental",d:"Play Rotcalypse Idle Incremental instantly in your browser.",u:"https://www.crazygames.com/game/rotcalypse-idle-incremental",c:"action",e:"⚡",i:"https://imgs.crazygames.com/rotcalypse-idle-incremental_16x9/20260522043510/rotcalypse-idle-incremental_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Papas Cupcakeria",d:"Play Papas Cupcakeria instantly in your browser.",u:"https://www.crazygames.com/game/papas-cupcakeria",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/papas-cupcakeria_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Fun Ragdoll Challenge",d:"Play Fun Ragdoll Challenge instantly in your browser.",u:"https://www.crazygames.com/game/fun-ragdoll-challenge",c:"action",e:"⚡",i:"https://imgs.crazygames.com/fun-ragdoll-challenge_1x1/20260408073000/fun-ragdoll-challenge_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Basket Cats",d:"Play Basket Cats instantly in your browser.",u:"https://www.crazygames.com/game/basket-cats",c:"action",e:"⚡",i:"https://imgs.crazygames.com/basket-cats_1x1/20260410073912/basket-cats_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Prison Life",d:"Play Prison Life instantly in your browser.",u:"https://www.crazygames.com/game/prison-life-aur",c:"action",e:"⚡",i:"assets/previews/generated/prison-life-preview.svg"},
-  {n:"Sudoku online",d:"Play Sudoku online instantly in your browser.",u:"https://www.crazygames.com/game/sudoku-szc",c:"puzzle",e:"🧠",i:"assets/previews/generated/sudoku-online-preview.svg"},
+  {n:"Prison Life",d:"Play Prison Life instantly in your browser.",u:"https://www.crazygames.com/game/prison-life-aur",c:"action",e:"⚡",i:"https://imgs.crazygames.com/prison-life-aur_16x9/20250904093733/prison-life-aur_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
+  {n:"Sudoku online",d:"Play Sudoku online instantly in your browser.",u:"https://www.crazygames.com/game/sudoku-szc",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/sudoku-szc_16x9/20251121084120/sudoku-szc_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"3D Bowling",d:"Play 3D Bowling instantly in your browser.",u:"https://www.crazygames.com/game/3d-bowling",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/3d-bowling_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Playground Online Game",d:"Play Playground Online Game instantly in your browser.",u:"https://www.crazygames.com/game/playground",c:"action",e:"⚡",i:"https://imgs.crazygames.com/playground_1x1/20250311120048/playground_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Dungeons and Bags",d:"Play Dungeons and Bags instantly in your browser.",u:"https://www.crazygames.com/game/dungeons-and-bags",c:"action",e:"⚡",i:"assets/previews/generated/dungeons-and-bags-preview.svg"},
+  {n:"Dungeons and Bags",d:"Play Dungeons and Bags instantly in your browser.",u:"https://www.crazygames.com/game/dungeons-and-bags",c:"action",e:"⚡",i:"https://imgs.crazygames.com/dungeons-and-bags_16x9/20260313035314/dungeons-and-bags_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Mirror Room Escape",d:"Play Mirror Room Escape instantly in your browser.",u:"https://www.crazygames.com/game/mirror-room-escape",c:"action",e:"⚡",i:"https://imgs.crazygames.com/mirror-room-escape_1x1/20250306044531/mirror-room-escape_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Playground Man Ragdoll Show",d:"Play Playground Man Ragdoll Show instantly in your browser.",u:"https://www.crazygames.com/game/ragdoll-break",c:"action",e:"⚡",i:"assets/previews/generated/playground-man-ragdoll-show-preview.svg"},
+  {n:"Playground Man Ragdoll Show",d:"Play Playground Man Ragdoll Show instantly in your browser.",u:"https://www.crazygames.com/game/ragdoll-break",c:"action",e:"⚡",i:"https://imgs.crazygames.com/ragdoll-break_16x9/20250311102953/ragdoll-break_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Endless Siege",d:"Play Endless Siege instantly in your browser.",u:"https://www.crazygames.com/game/endless-siege",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/endless-siege_1x1.jpeg?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Gas Station Junkyard Tycoon",d:"Play Gas Station Junkyard Tycoon instantly in your browser.",u:"https://www.crazygames.com/game/gas-station-ooe",c:"action",e:"⚡",i:"https://imgs.crazygames.com/gas-station-ooe_1x1/20251120105101/gas-station-ooe_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Imagine Island",d:"Play Imagine Island instantly in your browser.",u:"https://www.crazygames.com/game/imagine-island",c:"action",e:"⚡",i:"https://imgs.crazygames.com/imagine-island_1x1/20260521023524/imagine-island_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Friday Night Funkin",d:"Play Friday Night Funkin instantly in your browser.",u:"https://www.crazygames.com/game/friday-night-funkin",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/friday-night-funkin_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Escape Evil Granny",d:"Play Escape Evil Granny instantly in your browser.",u:"https://www.crazygames.com/game/escape-evil-granny-viz",c:"action",e:"⚡",i:"assets/previews/generated/escape-evil-granny-preview.svg"},
+  {n:"Escape Evil Granny",d:"Play Escape Evil Granny instantly in your browser.",u:"https://www.crazygames.com/game/escape-evil-granny-viz",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/escape-evil-granny-viz_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Wording Online Game",d:"Play Wording Online Game instantly in your browser.",u:"https://www.crazygames.com/game/wording",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/wording_1x1/20240311081341/wording_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Free Kicks World Cup 2026",d:"Play Free Kicks World Cup 2026 instantly in your browser.",u:"https://www.crazygames.com/game/free-kicks-world-cup-2026",c:"action",e:"⚡",i:"https://imgs.crazygames.com/free-kicks-world-cup-2026_1x1/20260515073658/free-kicks-world-cup-2026_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Cup Heroes",d:"Play Cup Heroes instantly in your browser.",u:"https://www.crazygames.com/game/cup-heroes",c:"action",e:"⚡",i:"assets/previews/generated/cup-heroes-preview.svg"},
-  {n:"FishOrbit",d:"Play FishOrbit instantly in your browser.",u:"https://www.crazygames.com/game/fish-orbit",c:"action",e:"⚡",i:"assets/previews/generated/fishorbit-preview.svg"},
+  {n:"Cup Heroes",d:"Play Cup Heroes instantly in your browser.",u:"https://www.crazygames.com/game/cup-heroes",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/cup-heroes_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
+  {n:"FishOrbit",d:"Play FishOrbit instantly in your browser.",u:"https://www.crazygames.com/game/fish-orbit",c:"action",e:"⚡",i:"https://imgs.crazygames.com/fish-orbit_16x9/20251020061941/fish-orbit_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Cozy Golf",d:"Play Cozy Golf instantly in your browser.",u:"https://www.crazygames.com/game/cozy-golf",c:"action",e:"⚡",i:"https://imgs.crazygames.com/cozy-golf_1x1/20251010072039/cozy-golf_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Bubble Gum Simulator",d:"Play Bubble Gum Simulator instantly in your browser.",u:"https://www.crazygames.com/game/bubble-gum-simulator",c:"action",e:"⚡",i:"https://imgs.crazygames.com/bubble-gum-simulator_1x1/20260309105228/bubble-gum-simulator_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Harvesting Season",d:"Play Harvesting Season instantly in your browser.",u:"https://www.crazygames.com/game/harvesting-season",c:"action",e:"⚡",i:"https://imgs.crazygames.com/harvesting-season_1x1/20251024052243/harvesting-season_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Plinky",d:"Play Plinky instantly in your browser.",u:"https://www.crazygames.com/game/plinky",c:"action",e:"⚡",i:"assets/previews/generated/plinky-preview.svg"},
+  {n:"Plinky",d:"Play Plinky instantly in your browser.",u:"https://www.crazygames.com/game/plinky",c:"action",e:"⚡",i:"https://imgs.crazygames.com/plinky_16x9/20260203090631/plinky_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Diner Dash",d:"Play Diner Dash instantly in your browser.",u:"https://www.crazygames.com/game/diner-dash",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/diner-dash_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Swords & Souls",d:"Play Swords & Souls instantly in your browser.",u:"https://www.crazygames.com/game/swords-souls",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/auto-covers/swords-souls_1x1.png?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Autogun Heroes",d:"Play Autogun Heroes instantly in your browser.",u:"https://www.crazygames.com/game/autogun-heroes-izk",c:"action",e:"⚡",i:"assets/previews/generated/autogun-heroes-preview.svg"},
+  {n:"Autogun Heroes",d:"Play Autogun Heroes instantly in your browser.",u:"https://www.crazygames.com/game/autogun-heroes-izk",c:"action",e:"⚡",i:"https://imgs.crazygames.com/autogun-heroes-izk_16x9/20250117034019/autogun-heroes-izk_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Downtown 1930s Mafia",d:"Play Downtown 1930s Mafia instantly in your browser.",u:"https://www.crazygames.com/game/downtown-1930s-mafia",c:"action",e:"⚡",i:"https://imgs.crazygames.com/downtown-1930s-mafia_1x1/20250423023044/downtown-1930s-mafia_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Cake Sort Puzzle 3D",d:"Play Cake Sort Puzzle 3D instantly in your browser.",u:"https://www.crazygames.com/game/cake-sort-puzzle-3d",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/cake-sort-puzzle-3d_1x1/20250116041455/cake-sort-puzzle-3d_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Cart Ride Danger Mount",d:"Play Cart Ride Danger Mount instantly in your browser.",u:"https://www.crazygames.com/game/cart-ride-danger-mount",c:"action",e:"⚡",i:"assets/previews/generated/cart-ride-danger-mount-preview.svg"},
+  {n:"Cart Ride Danger Mount",d:"Play Cart Ride Danger Mount instantly in your browser.",u:"https://www.crazygames.com/game/cart-ride-danger-mount",c:"action",e:"⚡",i:"https://imgs.crazygames.com/cart-ride-danger-mount_16x9/20260413102936/cart-ride-danger-mount_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"I Am Quadrober",d:"Play I Am Quadrober instantly in your browser.",u:"https://www.crazygames.com/game/i-am-quadrober",c:"action",e:"⚡",i:"https://imgs.crazygames.com/i-am-quadrober_1x1/20260417060318/i-am-quadrober_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Tram Simulator",d:"Play Tram Simulator instantly in your browser.",u:"https://www.crazygames.com/game/tram-simulator",c:"action",e:"⚡",i:"assets/previews/generated/tram-simulator-preview.svg"},
+  {n:"Tram Simulator",d:"Play Tram Simulator instantly in your browser.",u:"https://www.crazygames.com/game/tram-simulator",c:"action",e:"⚡",i:"https://imgs.crazygames.com/tram-simulator_16x9/20251001044918/tram-simulator_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Connect 4 Online Multiplayer",d:"Play Connect 4 Online Multiplayer instantly in your browser.",u:"https://www.crazygames.com/game/4-in-a-row-connected-multiplayer-online",c:"io",e:"🌐",i:"https://imgs.crazygames.com/games/4-in-a-row-connected-multiplayer-online/cover_1x1-1739759253816.png?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Bubble Fall",d:"Play Bubble Fall instantly in your browser.",u:"https://www.crazygames.com/game/bubble-fall",c:"action",e:"⚡",i:"https://imgs.crazygames.com/auto-covers/bubble-fall_1x1?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Vault Room Escape",d:"Play Vault Room Escape instantly in your browser.",u:"https://www.crazygames.com/game/vault-room-escape",c:"action",e:"⚡",i:"assets/previews/generated/vault-room-escape-preview.svg"},
+  {n:"Vault Room Escape",d:"Play Vault Room Escape instantly in your browser.",u:"https://www.crazygames.com/game/vault-room-escape",c:"action",e:"⚡",i:"https://imgs.crazygames.com/vault-room-escape_16x9/20251002065914/vault-room-escape_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Soccer Legends 2026",d:"Play Soccer Legends 2026 instantly in your browser.",u:"https://www.crazygames.com/game/soccer-legends-2021",c:"action",e:"⚡",i:"https://imgs.crazygames.com/soccer-legends-2021_1x1/20260326063120/soccer-legends-2021_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"KS Z",d:"Play KS Z instantly in your browser.",u:"https://www.crazygames.com/game/ks-z",c:"action",e:"⚡",i:"https://imgs.crazygames.com/ks-z_1x1/20260515073429/ks-z_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Pikto fun",d:"Play Pikto fun instantly in your browser.",u:"https://www.crazygames.com/game/pikto-fun",c:"action",e:"⚡",i:"assets/previews/generated/pikto-fun-preview.svg"},
+  {n:"Pikto fun",d:"Play Pikto fun instantly in your browser.",u:"https://www.crazygames.com/game/pikto-fun",c:"action",e:"⚡",i:"https://imgs.crazygames.com/pikto-fun_16x9/20260506072555/pikto-fun_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"Survive the Disasters Obby",d:"Play Survive the Disasters Obby instantly in your browser.",u:"https://www.crazygames.com/game/survive-the-disasters-obby",c:"action",e:"⚡",i:"https://imgs.crazygames.com/survive-the-disasters-obby_1x1/20251211025424/survive-the-disasters-obby_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
-  {n:"Pinball Mania",d:"Play Pinball Mania instantly in your browser.",u:"https://www.crazygames.com/game/pinball-mania-grv",c:"action",e:"⚡",i:"assets/previews/generated/pinball-mania-preview.svg"},
+  {n:"Pinball Mania",d:"Play Pinball Mania instantly in your browser.",u:"https://www.crazygames.com/game/pinball-mania-grv",c:"action",e:"⚡",i:"https://imgs.crazygames.com/pinball-mania-grv_16x9/20260515040955/pinball-mania-grv_16x9-cover?metadata=none&quality=100&width=1200&height=630&fit=crop"},
   {n:"KiKi s World",d:"Play KiKi s World instantly in your browser.",u:"https://www.crazygames.com/game/kiki-world",c:"action",e:"⚡",i:"https://imgs.crazygames.com/kiki-world_1x1/20250910052843/kiki-world_1x1-cover?format=auto&quality=100&metadata=none&width=1200"},
   {n:"Mahjong 3D Classic",d:"Play Mahjong 3D Classic instantly in your browser.",u:"https://www.crazygames.com/game/mahjong-3d-classic",c:"puzzle",e:"🧠",i:"https://imgs.crazygames.com/games/mahjong-3d-classic/cover-1654788910168.png?metadata=none&quality=100&width=1200&height=630&fit=crop"}
 ];
@@ -801,6 +1058,17 @@ function compactImageUrl(url) {
   if (!url) return "";
   try {
     var parsed = new URL(url, window.location.href);
+
+    if (parsed.hostname === "image.thum.io") {
+      var parts = parsed.pathname.split("/");
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] === "width" && parts[i + 1]) parts[i + 1] = "420";
+        if (parts[i] === "crop" && parts[i + 1]) parts[i + 1] = "420";
+      }
+      parsed.pathname = parts.join("/");
+      return parsed.toString();
+    }
+
     if (parsed.hostname === "imgs.crazygames.com") {
       if (!parsed.searchParams.get("width")) parsed.searchParams.set("width", "400");
       if (!parsed.searchParams.get("height")) parsed.searchParams.set("height", "400");
@@ -810,6 +1078,16 @@ function compactImageUrl(url) {
       if (!parsed.searchParams.get("format")) parsed.searchParams.set("format", "auto");
       return parsed.toString();
     }
+
+    var w = parsed.searchParams.get("width") || parsed.searchParams.get("w");
+    if (w && Number(w) > 460) {
+      if (parsed.searchParams.has("width")) parsed.searchParams.set("width", "420");
+      if (parsed.searchParams.has("w")) parsed.searchParams.set("w", "420");
+      if (parsed.searchParams.has("height")) parsed.searchParams.set("height", "420");
+      if (parsed.searchParams.has("h")) parsed.searchParams.set("h", "420");
+      if (!parsed.searchParams.get("quality")) parsed.searchParams.set("quality", "70");
+    }
+
     return parsed.toString();
   } catch (err) {
     return url;
@@ -891,7 +1169,7 @@ function ensureAllCardsRendered() {
 
 function hasRemainingVisibleCards() {
   var q = searchInput.value.toLowerCase().trim();
-  if (q || activeFilter !== "all") return false;
+  if (q) return false;
   return sectionMeta.some(function(meta) {
     if (activeFilter !== "all" && activeFilter !== meta.id) return false;
     return meta.rendered < meta.games.length;
@@ -914,6 +1192,7 @@ var noResults = document.getElementById("noResults");
 var visibleCount = document.getElementById("visibleCount");
 var loadMoreBtn = document.getElementById("loadMoreBtn");
 var activeFilter = "all";
+var heroBrand = document.querySelector(".hero-brand");
 
 function debounce(fn, delay) {
   var timer = null;
@@ -937,7 +1216,7 @@ function computeMatchCount(q) {
 function update() {
   var q = searchInput.value.toLowerCase().trim();
 
-  if ((q || activeFilter !== "all") && !allCardsRendered) ensureAllCardsRendered();
+  if (q && !allCardsRendered) ensureAllCardsRendered();
 
   var count = 0;
   sections.forEach(function(sec) {
@@ -967,6 +1246,14 @@ pills.forEach(function(p) {
 });
 searchInput.addEventListener("input", debounce(update, 140));
 if (loadMoreBtn) loadMoreBtn.addEventListener("click", loadMoreVisible);
+
+if (heroBrand && "IntersectionObserver" in window) {
+  var heroObserver = new IntersectionObserver(function(entries) {
+    var isVisible = entries && entries[0] && entries[0].isIntersecting;
+    document.body.classList.toggle("hero-out", !isVisible);
+  }, { threshold: 0.06 });
+  heroObserver.observe(heroBrand);
+}
 
 // Scroll top
 var stb = document.getElementById("scrollTop");
