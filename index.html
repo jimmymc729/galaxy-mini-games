@@ -537,7 +537,8 @@ body { color:var(--text); font:400 16px/1.45 var(--font); -webkit-font-smoothing
 a { color:inherit; text-decoration:none; }
 :focus-visible { outline:3px solid var(--mint); outline-offset:3px; }
 .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-main { display:grid; grid-template-columns:5fr 7fr; min-height:100vh; min-height:100svh; }
+#stars { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+main { position:relative; display:grid; grid-template-columns:5fr 7fr; min-height:100vh; min-height:100svh; }
 
 /* the robot's half: the dark of the page is his screen */
 .robot { display:flex; flex-direction:column; padding:32px 40px; min-width:0; }
@@ -602,6 +603,7 @@ fieldset button:hover { opacity:.85; }
 </style>
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <main>
   <section class="robot">
     <header><h1>Galaxy Mini Games<span class="sr">: chess, checkers and Connect 4</span></h1></header>
@@ -615,7 +617,7 @@ fieldset button:hover { opacity:.85; }
           </div>
         </div>
       </div>
-      <p id="say" aria-hidden="true">Pick one. I’ll wait.</p>
+      <p id="say" aria-hidden="true">Best player in the galaxy. Pick a game.</p>
       <form id="join" hidden novalidate>
         <label for="code">Code from your friend</label>
         <input id="code" name="code" type="text" placeholder="ACORN-482" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" aria-describedby="err">
@@ -638,7 +640,34 @@ fieldset button:hover { opacity:.85; }
 <script>
 (() => {
   const $ = (id) => document.getElementById(id), face = $('face'), say = $('say'), root = document.documentElement, form = $('join'), code = $('code'), opener = $('open');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, WAIT = 'Pick one. I’ll wait.', ORDER = ['chess', 'checkers', 'connect4'];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, WAIT = 'Best player in the galaxy. Pick a game.', ORDER = ['chess', 'checkers', 'connect4'];
+
+  // ---- his galaxy: square stars, like his eyes, drifting slowly; nearer ones are bigger and faster ----
+  {
+    const cv = $('stars'), g = cv.getContext('2d');
+    let stars = [], w, h, d, px = 0, py = 0, tx = 0, ty = 0, last = 0;
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const size = () => {
+      const W = innerWidth, H = innerHeight; if (W === w && Math.abs(H - h) < 120 && d) return;   // a phone's address bar sliding away is not a new sky
+      w = W; h = H; d = Math.min(2, devicePixelRatio || 1); cv.width = w * d; cv.height = h * d;
+      stars = Array.from({ length: Math.round(Math.min(420, w * h / 3600)) }, () => { const z = Math.random() ** 3; return { x: rnd(0, w), y: rnd(0, h), z, s: 1 + z * 2.6, a: rnd(.22, .5) + z * .4, p: rnd(0, 6.3), v: rnd(.4, 1.3), c: Math.random() < .14 ? '#73ffd0' : '#e6ecf5' }; });
+      draw(0);
+    };
+    const draw = (t) => {
+      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+      for (const s of stars) { g.globalAlpha = s.a * (.78 + .22 * Math.sin(t / 1000 * s.v + s.p)); g.fillStyle = s.c; g.fillRect(((s.x - px * (s.z + .1)) % w + w) % w, ((s.y - py * (s.z + .1)) % h + h) % h, s.s, s.s); }
+    };
+    size(); addEventListener('resize', size);
+    if (!still) {
+      addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { tx = (e.clientX / w - .5) * 26; ty = (e.clientY / h - .5) * 26; } }, { passive: true });
+      const tick = (t) => {
+        requestAnimationFrame(tick); if (t - last < 30) return;   // 30 a second is plenty for a slow sky
+        const k = Math.min(.1, (t - last) / 1000); last = t; px += (tx - px) * .05; py += (ty - py) * .05;
+        for (const s of stars) { s.x = (s.x - (2 + s.z * 11) * k + w) % w; } draw(t);
+      };
+      requestAnimationFrame(tick);
+    }
+  }
 
   // ---- the robot ----
   // his face is drawn 110 wide and enlarged to fill his half of the page
